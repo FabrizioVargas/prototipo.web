@@ -27,7 +27,7 @@
     <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Inicio</a></li>
     <li><a href="{{ url_for('productos') }}" {% if request.endpoint == 'productos' %}class="active"{% endif %}>Productos</a></li>
     <li><a href="{{ url_for('nosotros') }}" {% if request.endpoint == 'nosotros' %}class="active"{% endif %}>Nosotros</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="{{ url_for('contacto') }}" {% if request.endpoint == 'contacto' %}class="active"{% endif %}>Contacto</a></li>
   </ul>
   <button class="nav-btn">Escríbenos</button>
 </nav>

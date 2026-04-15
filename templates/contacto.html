@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Tuta Wayta – Contacto{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+ HERO
+========================= -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contacto.css') }}">
+
+<section class="hero-bg h-[520px] flex items-center justify-center text-white pt-20 relative overflow-hidden">
+
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="relative text-center max-w-4xl mx-auto px-6 fade-up">
+
+    <h1 class="headline text-7xl md:text-6xl font-bold tracking-tighter mb-4">
+      CONTACTO
+    </h1>
+
+    <p class="text-2xl">
+      Escríbenos, estamos en Cañete, Lima
+    </p>
+
+  </div>
+
+</section>
+
+<!-- =========================
+ CONTENIDO PRINCIPAL
+========================= -->
+<div class="max-w-7xl mx-auto px-8 py-16 grid lg:grid-cols-2 gap-16">
+
+  <!-- FORM -->
+  <div class="bg-white p-10 rounded-3xl shadow-xl border border-gray-100 fade-up">
+
+    <h2 class="text-3xl font-bold mb-8">
+      ENVÍANOS UN MENSAJE
+    </h2>
+
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-4 p-4 rounded-xl text-white
+            {% if category == 'success' %} bg-green-500 {% else %} bg-red-500 {% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- 🔥 IMPORTANTE: ID AQUI -->
+    <form id="contactForm" method="POST" class="space-y-6">
+
+      <input type="text" name="nombre" required placeholder="Ej. Juan Pérez" class="input-field">
+
+      <input type="email" name="correo" required placeholder="juan@ejemplo.com" class="input-field">
+
+      <input type="tel" name="telefono" required placeholder="+51 987 654 321" class="input-field">
+
+      <textarea name="mensaje" rows="5" required placeholder="¿Cómo podemos ayudarte?" class="input-field"></textarea>
+
+      <button type="submit" class="w-full btn-primary">
+        Enviar Mensaje
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- INFO -->
+  <div class="space-y-10">
+
+    <div class="bg-[#d1f0d1] rounded-3xl p-10 shadow-lg fade-up delay-1">
+
+      <h2 class="text-3xl font-bold text-emerald-800 mb-8">
+        INFORMACIÓN DE CONTACTO
+      </h2>
+
+      <div class="space-y-6 text-gray-700">
+
+        <p>📍 Valle de Cañete, Lima</p>
+        <p>📧 contacto@tutawayta.org</p>
+        <p>📞 +51 987 654 321</p>
+
+      </div>
+
+    </div>
+
+    <div class="rounded-3xl overflow-hidden shadow-2xl h-[380px] fade-up delay-2">
+      <div id="map" class="w-full h-full"></div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+<!-- =========================
+ SCRIPTS
+========================= -->
+{% block extra_js %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='js/contact.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/mapa.js') }}" defer></script>
+
+{% endblock %}
